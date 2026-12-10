@@ -1,0 +1,33 @@
+{
+  "name": "guarded-knowledge-assistant",
+  "version": "1.0.0",
+  "description": "Question answering over company documents with per-team access control, citations, an HTTP API and an MCP server.",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=20.19"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc --noEmit",
+    "test": "node scripts/runTests.mjs",
+    "create-key": "tsx scripts/createApiKey.ts",
+    "ask": "tsx scripts/ask.ts",
+    "start:api": "tsx src/api/main.ts",
+    "start:mcp": "tsx src/mcp/main.ts",
+    "eval:retrieval": "tsx eval/retrievalEval.ts",
+    "eval:answers": "tsx eval/answerEval.ts"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "1.32.2",
+    "better-sqlite3": "11.10.0",
+    "fastify": "5.12.8",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@types/better-sqlite3": "9.6.0",
+    "@types/node": "20.19.43",
+    "tsx": "4.23.15",
+    "typescript": "7.0.2"
+  }
+}
