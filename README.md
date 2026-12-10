@@ -143,9 +143,9 @@ Needs Node 20.19 or newer.
 
 ```bash
 npm ci
-# The three model variables are read from the environment (not from .env):
-#   PowerShell:  $env:GKA_LLM_BASE_URL = "..."; $env:GKA_LLM_MODEL = "..."; $env:GKA_LLM_API_KEY = "..."
-#   bash:        export GKA_LLM_BASE_URL=... GKA_LLM_MODEL=... GKA_LLM_API_KEY=...
+# The npm scripts (start:api, start:mcp, ask, eval:answers) load a local .env file if it exists
+# (copy .env.example to .env and fill in the three GKA_LLM_* values).
+# Variables already set in your shell are not overridden by .env.
 npm run create-key -- --team hr
 npm run start:api                          # http://127.0.0.1:8000
 npm run start:mcp                          # stdio (needs GKA_API_KEY); or: npm run start:mcp -- --transport http

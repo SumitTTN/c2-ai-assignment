@@ -12,11 +12,11 @@
     "typecheck": "tsc --noEmit",
     "test": "node scripts/runTests.mjs",
     "create-key": "tsx scripts/createApiKey.ts",
-    "ask": "tsx scripts/ask.ts",
-    "start:api": "tsx src/api/main.ts",
-    "start:mcp": "tsx src/mcp/main.ts",
+    "ask": "tsx --env-file-if-exists=.env scripts/ask.ts",
+    "start:api": "tsx --env-file-if-exists=.env src/api/main.ts",
+    "start:mcp": "tsx --env-file-if-exists=.env src/mcp/main.ts",
     "eval:retrieval": "tsx eval/retrievalEval.ts",
-    "eval:answers": "tsx eval/answerEval.ts"
+    "eval:answers": "tsx --env-file-if-exists=.env eval/answerEval.ts"
   },
   "dependencies": {
     "@modelcontextprotocol/sdk": "1.32.2",
